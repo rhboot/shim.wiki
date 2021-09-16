@@ -46,4 +46,4 @@ The following documents should help you work through the shim process.
 
 * [[Recommendations for vendors|vendor-recommendations]]
 * [[Submitting a shim for review|submitting]]
-* [[Guidelines for reviewer|reviewer-guidelines]]
+* [[Guidelines for reviewers|reviewer-guidelines]]
