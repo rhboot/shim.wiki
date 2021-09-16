@@ -44,6 +44,6 @@ developers before Microsoft will accept it for signing.
 
 The following documents should help you work through the shim process.
 
-* [Recommendations for vendors|vendor-recommendations]
-* [Submitting a shim for review|submitting]
-* [Guidelines for reviewer|review
+* [[Recommendations for vendors|vendor-recommendations]]
+* [[Submitting a shim for review|submitting]]
+* [[Guidelines for reviewer|review]]
