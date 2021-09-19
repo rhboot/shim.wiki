@@ -9,7 +9,7 @@ and signed. Other docs here:
 If anything here or in the submission templates is not clear, please
 ask for help before you spend a lot of time on an incorrect path.
 
-## 0. Be 100% sure that you need and can support a signed shim build
+## 0. Do you need and can you support a signed shim build?
 
 These may sound like odd questions!
 
