@@ -46,7 +46,7 @@ further recommended patches that you might need. Configure and build,
 
 Check that you understand how to handle various things: embedding
 keys, revoking the ability to load further binaries (both by signature
-and by checksum).
+and by checksum), etc.
 
 **Test** your shim build as much as you can - this is important. Early
 testing is possible in VMs, and this is recommended as it's much
@@ -63,9 +63,54 @@ accepted.
 
 ### 3.1 SBAT data
 
-*More details to follow*
+**SBAT** is ``Secure Boot Advanced Targeting``. It's a method to
+efficiently handle revocation of old insecure Secure Boot binaries,
+introduced in shim for the 15.3 release. The
+[[SBAT spec|https://github.com/rhboot/shim/blob/main/SBAT.md]] and
+[[SBAT examples|https://github.com/rhboot/shim/blob/main/SBAT.examples,md]]
+documents have a lot more information about how it works, and what's
+needed.
 
-### 3.2 Reproducible build
+If you are generating Secure Boot binaries (i.e. shim and the programs
+it will run), you will need to add SBAT data to all of them:
+
+* Pick a clear short **vendor** name that will be unique. Don't use a
+  name that's too short or too long! If the name is too short, it's
+  more likely to clash with others.
+
+* Work out the right **component_generation** (see the docs)
+
+* If you are deriving your source from another vendor's build,
+  **also** include their SBAT vendor data. This helps the community
+  track the provenance of changes (and bugs), and allows us to
+  efficiently deal with publishing revocations in the future.
+
+The shim build system provides an easy way to attach vendor SBAT data
+provided in CSV form.
+
+If you're not sure on any of this, please ask for advice before
+submission!
+
+### 3.2 Certificates and keys and revocations
+
+You'll need to embed certificate data into your shim build, of
+course - this is the purpose of shim! You can include multiple
+certificates if desired.
+
+You may also need to include lists of revocations. For example, you
+may need to revoke old binaries or signatures after a security hole
+has been discovered. It's possible to revoke a certificate (and
+therefore all signatures from it), and also to directly disable
+loading individual binaries by checksum.
+
+There are strong recommendations on the types of certificates that
+should be used in shim, and also on how keys should be managed for
+security. See the appropriate section in
+[[Recommendations for vendors|vendor-recommendations]] for tips on
+this, and also some sugested schems for key and certificate
+management.
+
+### 3.3 Reproducible build
 
 Reviewers will need to validate that they can reproduce your shim
 build. This is critically important - nobody will trust and sign a
@@ -102,22 +147,40 @@ reviewer and they'll be much happier to help you!
   shim binaries, both the newly-built shim and the binary you're
   including in your submission.
 
-### 3.3 Shim sources and patches
+### 3.4 Shim sources and patches
 
 Again, make sure that you're using the current stable release of
 shim. If you're not, reviewers will simply reject your submission and
 ask you to start again.
 
 Check that you have picked up any upstream patches recommended for
-your use cases. If you add any patches like this, again **please**
-make it easy for reviewers to verify what the patches are. ```git
-format-patch`` is your friend here - patch file names, commit hashes
-and commit messages will all help the reviewer here.
+your use cases. To help with this, there is a tracking issue pinned in
+the [[shim-review|https://github.com/rhboot/shim-review/issues]]
+issues list which includes details of current patches recommended for
+inclusion.
 
-If you have your own patches to shim, these will of course take more
-time and effort for review. In all cases, please try to open upstream
-PRs for them and/or discuss them on the EFI mailing list first! If you
-have non-trivial changes, make sure that you explain exactly what your
-changes are and why you need them. Shim is security-critical and
-reviewers will need to understand your changes and verify that they do
-not cause security regressions.
+If you add any patches from upstream like this, again
+**please** make it easy for reviewers to verify what the patches
+are. ```git format-patch`` is your friend here - patch file names,
+commit hashes and commit messages will all help the reviewer here.
+
+If you have your **own** patches to shim, these will of course take
+more time and effort for review. In all cases, please try to open
+upstream PRs for them and/or discuss them on the EFI mailing list
+first! If you have non-trivial changes, make sure that you explain
+exactly what your changes are and why you need them. Shim is
+security-critical and reviewers will need to understand your changes
+and verify that they do not cause security regressions.
+
+Similarly, shim is normally used to load GRUB as the system
+bootloader. if you're doing something different, this will need deeper
+review. Please make it as easy as possible for reviewers to understand
+what you're doing (and why!) if you want them to accept your shim for
+signing.
+
+### 3.5 Sources and patches for other components
+
+Reviewers will expect to be able to inspect your GRUB sources to
+validate the state of Secure Boot patches in particular, and will
+normally also ask about patches to other system components like Linux
+and fwupd.
