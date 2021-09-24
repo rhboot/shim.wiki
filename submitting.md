@@ -183,4 +183,5 @@ signing.
 Reviewers will expect to be able to inspect your GRUB sources to
 validate the state of Secure Boot patches in particular, and will
 normally also ask about patches to other system components like Linux
-and fwupd.
+and fwupd. We need to consider the security of the entire boot chain
+here - shim is just the first step.
