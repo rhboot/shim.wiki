@@ -24,9 +24,9 @@ and run some other software image directly.
 
 In **all** of these cases, shim provides one service: it extends trust
 from the keys known by the computer's firmware (typically Microsoft's
-keys) to a new set of keys controlled by the vendor. From there, the
-vendor can sign their own software (GRUB, Linux, other images) and
-include them in the Secure Boot chain.
+keys) to a new set of keys controlled by the operating system vendor.
+From there, the vendor can sign their own software (GRUB, Linux, other
+images) and include them in the Secure Boot chain.
 
 ## Building a shim binary and getting it signed
 
