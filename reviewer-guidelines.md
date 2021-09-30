@@ -3,7 +3,7 @@
 Here's a **non-exhaustive** set of things to look for when reviewing a
 shim submission.
 
-Thanks to Paul Nardini for the initial text, now adapted and posted
+Thanks to [Paul Nardini](https://github.com/pnardini) for the initial text, now adapted and posted
 here!
 
 1. Is the submitter from a new vendor that has not previously
