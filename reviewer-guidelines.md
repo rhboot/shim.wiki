@@ -18,9 +18,9 @@ here!
       arm-based shim submissions, which are acceptable **for now** if
       the source is well understood.
 
-1. Is the submitter’s shim built from source code of known provenance?
+1. Is the submitter’s shim built from source code of known provenance, i.e. rhboot/shim?
    If there are patches applied that aren’t authored by contributors
-   to rhboot/ shim are they adequately explained and well understood?
+   to rhboot/shim are they adequately explained and well understood?
 
 1. Did the submitter answer all the questions on the review template
    and in their review repository’s README.md?
