@@ -6,6 +6,27 @@ shim submission.
 Thanks to [Paul Nardini](https://github.com/pnardini) for the initial text, now adapted and posted
 here!
 
+There are some **meta** things to consider:
+
+1. Does the developer have a good grasp of shim, the chain of trust
+   etc.? We've had some submissions where people had not spent any
+   time learning how to do shim/grub/kernel etc. (so we would **not**
+   want to sign their key). In other cases, people have wanted to
+   learn more, and the review process has acted as education. (We're
+   working on better documentation to make this less painful.)
+
+1. Does the vendor actually **need** to get a signed shim? Some are
+   not clear about this. If they don't need to run on ~all machines,
+   they can just sign things themselves.  If they don't **need** to 
+   customize the kernel, they should reuse shim+grub2+kernel from
+   another signed distro instead.
+
+1. Does the vendor look like they might actually be around to deal
+   with security issues in the future? A tiny 1-man outfit may just go
+   away without warning.
+
+And some concrete things:
+
 1. Is the submitter from a new vendor that has not previously
    submitted to the repository?  If so verification of submitter email
    address ownership needs to be performed before review can continue.
@@ -70,22 +91,3 @@ here!
 1. Does the submitter adequately address how secure boot is enforced
    in their boot stack and how their boot stack prevents execution of
    unauthenticated code?
-
-There are also some more **meta** things to consider:
-
-1. Does the developer have a good grasp of shim, the chain of trust
-   etc.? We've had some submissions where people had not spent any
-   time learning how to do shim/grub/kernel etc. (so we would **not**
-   want to sign their key). In other cases, people have wanted to
-   learn more, and the review process has acted as education. (We're
-   working on better documentation to make this less painful.)
-
-1. Does the vendor actually **need** to get a signed shim? Some are
-   not clear about this. If they don't need to run on ~all machines,
-   they can just sign things themselves.  If they don't **need** to 
-   customize the kernel, they should reuse shim+grub2+kernel from
-   another signed distro instead.
-
-1. Does the vendor look like they might actually be around to deal
-   with security issues in the future? A tiny 1-man outfit may just go
-   away without warning.
