@@ -82,7 +82,9 @@ There are also some more **meta** things to consider:
 
 1. Does the vendor actually **need** to get a signed shim? Some are
    not clear about this. If they don't need to run on ~all machines,
-   they can just sign things themselves.
+   they can just sign things themselves.  If they don't **need** to 
+   customize the kernel, they should reuse shim+grub2+kernel from
+   another signed distro instead.
 
 1. Does the vendor look like they might actually be around to deal
    with security issues in the future? A tiny 1-man outfit may just go
