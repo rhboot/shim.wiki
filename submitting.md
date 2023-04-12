@@ -67,7 +67,7 @@ accepted.
 efficiently handle revocation of old insecure Secure Boot binaries,
 introduced in shim for the 15.3 release. The
 [[SBAT spec|https://github.com/rhboot/shim/blob/main/SBAT.md]] and
-[[SBAT examples|https://github.com/rhboot/shim/blob/main/SBAT.examples,md]]
+[[SBAT examples|https://github.com/rhboot/shim/blob/main/SBAT.example.md]]
 documents have a lot more information about how it works, and what's
 needed.
 
