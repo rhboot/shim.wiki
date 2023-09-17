@@ -28,7 +28,30 @@ First of all, there are some higher-level things to consider:
    with security issues in the future? A tiny 1-man outfit may just go
    away without warning.
 
-Then we have some concrete things to look at.
+1. If the developer hasn't done what we ask for, then **say so**. This
+   can cover a range of things with different severities, e.g.
+
+   1. Not using the correct upstream shim source is a no-no and a hard
+      **FAIL**.
+
+   1. Patches applied from upstream should be obvious and easy to
+      identify, whether in shim or grub or kernel. If this causes you
+      to spend massively more effort in reviewing, then that is bad of
+      course. Mention this kind of thing, and explain what the
+      developer could do to make our lives (and hence their lives!)
+      easier here.
+
+   1. Not providing a Dockerfile that works, or one that makes it hard
+      for you to see what's going on.
+
+   1. Mot providing all the details of their other binaries, or maybe
+      being vague about them. It's easy to miss this kind of thing
+      when submitting, and we should be looking for these. It's most
+      likely just something's that been missed, but we should be
+      expecting good, clear, accurate, **complete** submissions for
+      shim review. Without that, we can't accept things safely.
+
+Then we have some concrete things to look at technically:
 
 ## Is the review request complete?
 
