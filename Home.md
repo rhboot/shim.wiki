@@ -6,8 +6,8 @@ See the [[Main README|https://github.com/rhboot/shim/blob/main/README.md]]
 for more details about shim itself, and direct technical details of
 how it works and what it does.
 
-The current release of shim is version **15.8**, published January 23,
-2024.
+The current release of shim is version **16.0**, published March 18,
+2025.
 
 ## Why use shim?
 
